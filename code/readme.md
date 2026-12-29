@@ -3,8 +3,8 @@
 Sistem Klasifikasi Warna Benda Berbasis AI (KNN) Menggunakan ESP32-S3 dan FreeRTOS.
 
 ## Program Utama
-- Folder sketch: `code/klasifikasi_warna_knn/`
-  - `klasifikasi_warna_knn.ino` — program utama lengkap dalam **1 file tunggal** (9 kelas warna + dataset bawaan + normalisasi + KNN + 5 task FreeRTOS + komunikasi `Queue` & `Mutex` + PWM LED RGB + menu kalibrasi Serial + pengukuran deadline otomatis).
+- Folder sketch Arduino: `code/Klasifikasi_Warna_ESP32/`
+  - `Klasifikasi_Warna_ESP32.ino` — program utama lengkap dalam **1 file tunggal** (9 kelas warna + dataset bawaan + normalisasi + KNN + 5 task FreeRTOS + komunikasi `Queue` & `Mutex` + PWM LED RGB + penyimpanan Flash NVS + menu kalibrasi Serial + pengukuran deadline otomatis).
 
 ## Konfigurasi Perangkat Keras & Pin (ESP32-S3)
 | Komponen | Pin ESP32-S3 | Keterangan |
@@ -26,16 +26,16 @@ Sistem Klasifikasi Warna Benda Berbasis AI (KNN) Menggunakan ESP32-S3 dan FreeRT
   2. `Wire` & `Preferences` (sudah bawaan ESP32 Arduino Core)
 
 ## Cara Mengunggah
-1. Buka `code/klasifikasi_warna_knn/klasifikasi_warna_knn.ino` di Arduino IDE.
-2. Pilih Board **ESP32-S3** dan aktifkan **USB CDC On Boot: Enabled** (jika memakai port USB native ESP32-S3 agar Serial Monitor muncul).
+1. Buka `code/Klasifikasi_Warna_ESP32/Klasifikasi_Warna_ESP32.ino` di Arduino IDE.
+2. Pilih Board **ESP32-S3** (`ESP32S3 Dev Module`) dan aktifkan **USB CDC On Boot: Enabled** (jika memakai port USB native ESP32-S3 agar Serial Monitor muncul).
 3. Install library `Adafruit TCS34725` lewat Library Manager, lalu klik **Upload**.
 4. Buka Serial Monitor pada baud rate **115200**.
 
 ## Cara Kalibrasi 9 Warna & Mengulang Pengukuran Waktu
 1. Ketik `help` di Serial Monitor untuk melihat daftar ID warna (`0`–`8`).
-2. Jika ingin kalibrasi dari nol agar akurat dengan pencahayaan tempat pengujian:
+2. Jika ingin kalibrasi agar akurat dengan pencahayaan tempat pengujian:
    - Ketik `clear` untuk mengosongkan dataset.
    - Letakkan benda warna ke-`id` di depan sensor, lalu ketik `cal 0` (Merah), `cal 1` (Hijau), ..., `cal 8` (Hitam). Data otomatis tersimpan di Flash NVS ESP32-S3.
-   - Ketik `dump` untuk menyalin dataset terkalibrasi ke `dataset.h` atau tabel laporan.
+   - Ketik `dump` untuk menyalin dataset terkalibrasi ke tabel laporan.
 3. **Pengukuran waktu & deadline (minimal 30 detik):**
    - Ketik `resetstats`, biarkan alat berjalan ≥ 30 detik (tiap 30 detik program juga mencetak laporan otomatis), atau ketik `stats` untuk melihat nilai **Min / Avg / Max (µs)**, **Miss**, dan **Stack High Water Mark** tiap task.
