@@ -14,7 +14,7 @@ Anggota :
 - Thoriq Farrosh (101022400050)
 
 Link terkait :
-- Link Video/Youtube : (isi link video demo YouTube)
+- Link Video/Youtube : (https://youtube.com/shorts/EfEMbxeMGfg?feature=share)
 - Link Wokwi : (https://wokwi.com/projects/482398324254826497)
 
 Isi Folder :
